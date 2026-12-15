@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欲望の棚 — Серебряная Полочка</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #09090b;
+    --card-bg: #111115;
+    --silver: #d4d4d8;
+    --silver-dim: #71717a;
+    --silver-bright: #f4f4f5;
+    --border: rgba(212, 212, 216, 0.22);
+    --glow: rgba(228, 228, 231, 0.12);
+    --accent: #a1a1aa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(212,212,216,0.07) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 12px);
+    color: var(--silver);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  .container { max-width: 1150px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .brand { display: flex; align-items: center; gap: 1rem; }
+  .jp-mark {
+    writing-mode: vertical-rl;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--silver-dim);
+    border-right: 1px solid var(--border);
+    padding-right: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 50%, #e4e4e7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--silver-dim);
+    font-size: 1rem;
+  }
+
+  .controls { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+  button {
+    background: rgba(24, 24, 27, 0.9);
+    color: var(--silver);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  button:hover {
+    border-color: var(--silver-bright);
+    color: #fff;
+    box-shadow: 0 0 15px var(--glow);
+  }
+
+  button.primary {
+    background: linear-gradient(135deg, #27272a, #18181b);
+    border-color: #a1a1aa;
+    color: #fff;
+  }
+
+  /* Input Altar */
+  .input-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  /* Fable Tattoo Corner Ornaments */
+  .ornament {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+  .ornament.tl { top: 6px; left: 6px; border-top: 2px solid var(--silver); border-left: 2px solid var(--silver); }
+  .ornament.tr { top: 6px; right: 6px; border-top: 2px solid var(--silver); border-right: 2px solid var(--silver); }
+  .ornament.bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--silver); border-left: 2px solid var(--silver); }
+  .ornament.br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--silver); border-right: 2px solid var(--silver); }
+
+  .input-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  input[type="text"], input[type="password"] {
+    flex: 1;
+    min-width: 240px;
+    background: #09090b;
+    border: 1px solid var(--border);
+    color: var(--silver-bright);
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus { border-color: var(--silver-bright); }
+
+  .drop-hint {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--silver-dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #preview-wrap {
+    display: none;
+    margin-top: 1rem;
+    align-items: center;
+    gap: 1rem;
+    background: #09090b;
+    padding: 0.6rem;
+    border: 1px dashed var(--border);
+  }
+  #preview-wrap img { max-height: 70px; border: 1px solid var(--border); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+  }
+
+  .tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--border);
+    color: var(--silver-dim);
+    padding: 0.5rem 1rem;
+  }
+
+  .tab.active {
+    color: var(--silver-bright);
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.8), 0 0 15px var(--glow);
+    border-color: rgba(244, 244, 245, 0.45);
+  }
+
+  .card-media {
+    height: 170px;
+    background: radial-gradient(circle at center, #1f1f23 0%, #09090b 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.05);
+  }
+
+  /* Fable Guild Seal SVG */
+  .guild-seal {
+    width: 74px;
+    height: 74px;
+    stroke: var(--silver);
+    opacity: 0.35;
+    animation: slowSpin 35s linear infinite;
+  }
+
+  @keyframes slowSpin { 100% { transform: rotate(360deg); } }
+
+  .card-cat {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(9, 9, 11, 0.88);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--silver-bright);
+  }
+
+  .card-del {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(9, 9, 11, 0.88);
+    border: 1px solid var(--border);
+    color: var(--silver-dim);
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+  }
+  .card-del:hover { color: #f87171; border-color: #f87171; }
+
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--silver-bright);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .card-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--silver-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #d4d4d8;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid rgba(212,212,216,0.18);
+    color: var(--silver-dim);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .card-link {
+    font-size: 0.78rem;
+    color: var(--silver-bright);
+    text-decoration: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 0.6rem;
+    display: inline-block;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal {
+    background: var(--card-bg);
+    border: 1px solid var(--silver);
+    padding: 2rem;
+    max-width: 440px;
+    width: 100%;
+    position: relative;
+  }
+  .modal h2 { font-family: 'Cinzel', serif; margin-bottom: 0.8rem; font-size: 1.2rem; }
+  .modal p { font-size: 0.85rem; color: var(--silver-dim); margin-bottom: 1rem; line-height: 1.5; }
+
+  .loader {
+    display: none;
+    text-align: center;
+    padding: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--silver-bright);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="jp-mark">欲望の棚</div>
+      <div>
+        <h1>Silver Sanctuary</h1>
+        <div class="subtitle">Архив желаний, артефактов и вдохновения</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button onclick="openModal()">⚙ Ключ API</button>
+      <button onclick="exportData()">↓ Экспорт</button>
+      <button onclick="document.getElementById('importFile').click()">↑ Импорт</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </header>
+
+  <div class="input-box" id="dropZone">
+    <div class="ornament tl"></div><div class="ornament tr"></div>
+    <div class="ornament bl"></div><div class="ornament br"></div>
+    <div class="input-row">
+      <input type="text" id="userInput" placeholder="Вставьте название фильма, трека, ссылку или нажмите Ctrl+V со скриншотом..." onkeydown="if(event.key==='Enter') processItem()">
+      <label style="display:inline-flex;align-items:center;cursor:pointer;">
+        <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleFileSelect(event)">
+        <span style="border:1px solid var(--border);padding:0.75rem 0.9rem;font-size:0.85rem;background:#09090b;">🖼 Фото</span>
+      </label>
+      <button class="primary" onclick="processItem()">Вписать в свиток</button>
+    </div>
+    <div id="preview-wrap">
+      <img id="previewImg" src="" alt="Preview">
+      <span style="font-size:0.8rem;color:var(--silver-dim);">Скриншот прикреплён</span>
+      <button onclick="clearImage()" style="padding:0.25rem 0.6rem;font-size:0.7rem;">Убрать</button>
+    </div>
+    <div class="drop-hint">
+      <span>Поддерживается вставка скриншота из буфера (Ctrl+V) и перетаскивание файлов</span>
+      <span id="keyStatus" style="color:#a1a1aa;"></span>
+    </div>
+    <div class="loader" id="loader">✦ Духи архива изучают артефакт... ✦</div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- API Key Modal -->
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal">
+    <div class="ornament tl"></div><div class="ornament tr"></div>
+    <div class="ornament bl"></div><div class="ornament br"></div>
+    <h2>Ключ Groq API</h2>
+    <p>Введите ваш ключ (начинается с <b>gsk_...</b>). Он сохраняется исключительно в памяти вашего браузера.</p>
+    <input type="password" id="apiKeyInput" placeholder="gsk_..." style="width:100%;margin-bottom:1rem;">
+    <div style="display:flex;justify-content:flex-end;gap:0.6rem;">
+      <button onclick="closeModal()">Отмена</button>
+      <button class="primary" onclick="saveKey()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CATEGORIES = ['Все', 'Фильмы и сериалы', 'Музыка', 'Товары', 'Полезное', 'Игры и книги', 'Другое'];
+  let activeCategory = 'Все';
+  let currentImageBase64 = null;
+  let items = JSON.parse(localStorage.getItem('silver_wishlist_items') || '[]');
+
+  function updateKeyStatus() {
+    const key = localStorage.getItem('groq_api_key');
+    const el = document.getElementById('keyStatus');
+    el.textContent = key ? '● Ключ подключён' : '○ Ключ не задан';
+    el.style.color = key ? '#d4d4d8' : '#f87171';
+  }
+
+  function openModal() {
+    document.getElementById('apiKeyInput').value = localStorage.getItem('groq_api_key') || '';
+    document.getElementById('apiModal').style.display = 'flex';
+  }
+  function closeModal() { document.getElementById('apiModal').style.display = 'none'; }
+  function saveKey() {
+    const val = document.getElementById('apiKeyInput').value.trim();
+    if (val) localStorage.setItem('groq_api_key', val);
+    updateKeyStatus();
+    closeModal();
+  }
+
+  // Clipboard & Drag-n-Drop Image Handling
+  window.addEventListener('paste', e => {
+    const file = Array.from(e.clipboardData.files).find(f => f.type.startsWith('image/'));
+    if (file) readImageFile(file);
+  });
+
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = '#fff'; });
+  dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = 'var(--border)'; });
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--border)';
+    const file = Array.from(e.dataTransfer.files).find(f => f.type.startsWith('image/'));
+    if (file) readImageFile(file);
+  });
+
+  function handleFileSelect(e) {
+    if (e.target.files[0]) readImageFile(e.target.files[0]);
+  }
+
+  function readImageFile(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      // Compress image slightly to stay well within API limits
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 900;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        currentImageBase64 = canvas.toDataURL('image/jpeg', 0.82);
+        document.getElementById('previewImg').src = currentImageBase64;
+        document.getElementById('preview-wrap').style.display = 'flex';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearImage() {
+    currentImageBase64 = null;
+    document.getElementById('preview-wrap').style.display = 'none';
+    document.getElementById('imgInput').value = '';
+  }
+
+  async function processItem() {
+    const apiKey = localStorage.getItem('groq_api_key');
+    if (!apiKey) { openModal(); return; }
+
+    const text = document.getElementById('userInput').value.trim();
+    if (!text && !currentImageBase64) return;
+
+    const loader = document.getElementById('loader');
+    loader.style.display = 'block';
+
+    const systemPrompt = `Ты — хранитель эстетичного вишлиста. Проанализируй запрос пользователя (текст, ссылку или скриншот) и верни СТРОГО валидный JSON без markdown-обёрток со следующими полями:
+{
+  "title": "Точное название объекта/фильма/трека/товара",
+  "subtitle": "Автор, год, бренд или исполнитель (коротко)",
+  "category": "Одна из категорий: Фильмы и сериалы | Музыка | Товары | Полезное | Игры и книги | Другое",
+  "description": "Ёмкое, атмосферное и полезное описание на русском (2-3 предложения)",
+  "tags": ["тег1", "тег2", "тег3"],
+  "url": "Ссылка из запроса, если она была, иначе пустая строка"
+}`;
+
+    const isVision = Boolean(currentImageBase64);
+    const model = isVision ? 'llama-3.2-90b-vision-preview' : 'llama-3.3-70b-versatile';
+
+    const userContent = isVision
+      ? [
+          { type: 'text', text: systemPrompt + '\n\nДополнительный текст пользователя: ' + (text || 'Распознай объект на скриншоте') },
+          { type: 'image_url', image_url: { url: currentImageBase64 } }
+        ]
+      : text;
+
+    const messages = isVision
+      ? [{ role: 'user', content: userContent }]
+      : [{ role: 'system', content: systemPrompt }, { role: 'user', content: userContent }];
+
+    try {
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: messages,
+          temperature: 0.4
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || 'Ошибка API');
+
+      let raw = data.choices[0].message.content.trim();
+      raw = raw.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+      const parsed = JSON.parse(raw);
+
+      items.unshift({
+        id: Date.now(),
+        title: parsed.title || text || 'Без названия',
+        subtitle: parsed.subtitle || '',
+        category: CATEGORIES.includes(parsed.category) ? parsed.category : 'Другое',
+        description: parsed.description || '',
+        tags: Array.isArray(parsed.tags) ? parsed.tags : [],
+        url: parsed.url || (text.startsWith('http') ? text : ''),
+        image: currentImageBase64 || null
+      });
+
+      localStorage.setItem('silver_wishlist_items', JSON.stringify(items));
+      document.getElementById('userInput').value = '';
+      clearImage();
+      render();
+    } catch (err) {
+      alert('Ошибка при обращении к Groq: ' + err.message);
+    } finally {
+      loader.style.display = 'none';
+    }
+  }
+
+  function deleteItem(id) {
+    items = items.filter(i => i.id !== id);
+    localStorage.setItem('silver_wishlist_items', JSON.stringify(items));
+    render();
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `silver-wishlist-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (Array.isArray(imported)) {
+          items = imported;
+          localStorage.setItem('silver_wishlist_items', JSON.stringify(items));
+          render();
+        }
+      } catch { alert('Неверный формат файла'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function render() {
+    const tabsEl = document.getElementById('tabs');
+    tabsEl.innerHTML = CATEGORIES.map(cat => {
+      const count = cat === 'Все' ? items.length : items.filter(i => i.category === cat).length;
+      return `<button class="tab ${activeCategory === cat ? 'active' : ''}" onclick="activeCategory='${cat}';render()">${cat} (${count})</button>`;
+    }).join('');
+
+    const filtered = activeCategory === 'Все' ? items : items.filter(i => i.category === activeCategory);
+    const grid = document.getElementById('grid');
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--silver-dim);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;">Полочка пуста. Добавьте первый артефакт...</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => `
+      <div class="card">
+        <div class="ornament bl"></div><div class="ornament br"></div>
+        <div class="card-media">
+          <span class="card-cat">${item.category}</span>
+          <button class="card-del" onclick="deleteItem(${item.id})" title="Удалить">✕</button>
+          ${item.image
+            ? `<img src="${item.image}" alt="">`
+            : `<svg class="guild-seal" viewBox="0 0 100 100" fill="none" stroke-width="1.5">
+                 <circle cx="50" cy="50" r="42"/>
+                 <polygon points="50,10 85,70 15,70"/>
+                 <polygon points="50,90 85,30 15,30"/>
+                 <circle cx="50" cy="50" r="14"/>
+               </svg>`
+          }
+        </div>
+        <div class="card-body">
+          <div class="card-title">${escapeHtml(item.title)}</div>
+          ${item.subtitle ? `<div class="card-sub">${escapeHtml(item.subtitle)}</div>` : ''}
+          <div class="card-desc">${escapeHtml(item.description)}</div>
+          <div class="tags">${item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>
+          ${item.url ? `<a class="card-link" href="${escapeHtml(item.url)}" target="_blank">Открыть источник ↗</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  updateKeyStatus();
+  render();
+</script>
+</body>
+</html>
